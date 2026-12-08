@@ -1,4 +1,4 @@
-# Програма-клієнт бази даних камери схову з використанням СКБД MongoDB
+# Java-програма обліку розміщення багажу камери схову з використанням СКБД MongoDB
 
 ## Кроки для виконання
 1. Завантажте і встановіть Java Development Kit 17 for Windows.
@@ -13,7 +13,7 @@
 
 ## Результати виконання програми
 ```
-> mvn clean install
+PS C:\Users\Oleksandr Motailenko\Documents\GitHub\luggage> mvn clean install
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] ------------------------< com.luggage:luggage >-------------------------
@@ -45,7 +45,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.luggage.AppTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.luggage.AppTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.luggage.AppTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -61,11 +61,10 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  5.583 s
-[INFO] Finished at: 2026-12-07T20:09:39+02:00
+[INFO] Total time:  4.939 s
+[INFO] Finished at: 2026-12-09T01:21:50+02:00
 [INFO] ------------------------------------------------------------------------
-
-> mvn exec:java -D"exec.mainClass=com.luggage.LuggageApplication"
+PS C:\Users\Oleksandr Motailenko\Documents\GitHub\luggage> mvn exec:java -D"exec.mainClass=com.luggage.LuggageApplication"
 [INFO] Scanning for projects...
 [INFO] 
 [INFO] ------------------------< com.luggage:luggage >-------------------------
@@ -83,21 +82,21 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v2.5.4)
 
-2026-12-07 20:09:44.405  INFO 25812 --- [lication.main()] com.luggage.LuggageApplication           : Starting LuggageApplication using Java 17.0.21.1 on AcerN5 with PID 25812 (C:\Users\Oleksandr Motailenko\Documents\GitHub\luggage\target\classes started by Oleksandr Motailenko in C:\Users\Oleksandr Motailenko\Documents\GitHub\luggage)
-2026-12-07 20:09:44.407  INFO 25812 --- [lication.main()] com.luggage.LuggageApplication           : No active profile set, falling back to default profiles: default
-2026-12-07 20:09:44.789  INFO 25812 --- [lication.main()] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
-2026-12-07 20:09:44.859  INFO 25812 --- [lication.main()] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 64 ms. Found 1 MongoDB repository interfaces.
-2026-12-07 20:09:45.207  INFO 25812 --- [lication.main()] org.mongodb.driver.cluster               : Cluster created with settings {hosts=[localhost:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms'}
-2026-12-07 20:09:45.279  INFO 25812 --- [localhost:27017] org.mongodb.driver.connection            : Opened connection [connectionId{localValue:1, serverValue:20}] to localhost:27017
-2026-12-07 20:09:45.279  INFO 25812 --- [localhost:27017] org.mongodb.driver.connection            : Opened connection [connectionId{localValue:2, serverValue:21}] to localhost:27017
-2026-12-07 20:09:45.281  INFO 25812 --- [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=24203700}
-2026-12-07 20:09:45.561  INFO 25812 --- [lication.main()] com.luggage.LuggageApplication           : Started LuggageApplication in 1.524 seconds (JVM running for 6.112)
+2026-12-09 01:21:53.867  INFO 31268 --- [lication.main()] com.luggage.LuggageApplication           : Starting LuggageApplication using Java 17.0.21.1 on AcerN5 with PID 31268 (C:\Users\Oleksandr Motailenko\Documents\GitHub\luggage\target\classes started by Oleksandr Motailenko in C:\Users\Oleksandr Motailenko\Documents\GitHub\luggage)
+2026-12-09 01:21:53.869  INFO 31268 --- [lication.main()] com.luggage.LuggageApplication           : No active profile set, falling back to default profiles: default
+2026-12-09 01:21:54.252  INFO 31268 --- [lication.main()] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2026-12-09 01:21:54.306  INFO 31268 --- [lication.main()] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 49 ms. Found 1 MongoDB repository interfaces.
+2026-12-09 01:21:54.685  INFO 31268 --- [lication.main()] org.mongodb.driver.cluster               : Cluster created with settings {hosts=[localhost:27017], mode=SINGLE, requiredClusterType=UNKNOWN, serverSelectionTimeout='30000 ms'}
+2026-12-09 01:21:54.761  INFO 31268 --- [localhost:27017] org.mongodb.driver.connection            : Opened connection [connectionId{localValue:2, serverValue:48}] to localhost:27017
+2026-12-09 01:21:54.761  INFO 31268 --- [localhost:27017] org.mongodb.driver.connection            : Opened connection [connectionId{localValue:1, serverValue:49}] to localhost:27017
+2026-12-09 01:21:54.761  INFO 31268 --- [localhost:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=25, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=25102700}
+2026-12-09 01:21:55.064  INFO 31268 --- [lication.main()] com.luggage.LuggageApplication           : Started LuggageApplication in 1.584 seconds (JVM running for 4.759)
 1. Додати дані розміщення багажу з CSV-файлу
 2. Подивитись розміщення багажу
 3. Видалити дані розміщення багажу
 4. Вихід
 Введіть номер команди (1-4): 1
-2026-12-07 20:09:45.662  INFO 25812 --- [lication.main()] org.mongodb.driver.connection            : Opened connection [connectionId{localValue:3, serverValue:22}] to localhost:27017
+2026-12-09 01:21:55.164  INFO 31268 --- [lication.main()] org.mongodb.driver.connection            : Opened connection [connectionId{localValue:3, serverValue:50}] to localhost:27017
 12 документів з рядками розміщення багажу завантажено з CSV.
 1. Додати дані розміщення багажу з CSV-файлу
 2. Подивитись розміщення багажу
@@ -105,7 +104,7 @@
 4. Вихід
 Введіть номер команди (1-4): 2
 Знайдено 12 документів розміщення багажу:
-LuggageStorage { id="6b16f66957d155144ce4d654"
+LuggageStorage { id="6b189113efcbb20fb76d78d8"
  receiptNumber="1501"
  dateReceived="2026-09-02"
  passenger="Лідія Коваль"
@@ -117,7 +116,7 @@ LuggageStorage { id="6b16f66957d155144ce4d654"
  storageHours="3"
  luggageItems="Валіза синя; Парасоля чорна"
 }
-LuggageStorage { id="6b16f66957d155144ce4d655"
+LuggageStorage { id="6b189113efcbb20fb76d78d9"
  receiptNumber="1501"
  dateReceived="2026-09-02"
  passenger="Лідія Коваль"
@@ -129,7 +128,7 @@ LuggageStorage { id="6b16f66957d155144ce4d655"
  storageHours="5"
  luggageItems="Рюкзак зелений"
 }
-LuggageStorage { id="6b16f66957d155144ce4d656"
+LuggageStorage { id="6b189113efcbb20fb76d78da"
  receiptNumber="1502"
  dateReceived="2026-09-03"
  passenger="Олег Білик"
@@ -141,7 +140,7 @@ LuggageStorage { id="6b16f66957d155144ce4d656"
  storageHours="4"
  luggageItems="Сумка спортивна; Пакет білий"
 }
-LuggageStorage { id="6b16f66957d155144ce4d657"
+LuggageStorage { id="6b189113efcbb20fb76d78db"
  receiptNumber="1502"
  dateReceived="2026-09-03"
  passenger="Олег Білик"
@@ -153,7 +152,7 @@ LuggageStorage { id="6b16f66957d155144ce4d657"
  storageHours="6"
  luggageItems="Валіза сіра"
 }
-LuggageStorage { id="6b16f66957d155144ce4d658"
+LuggageStorage { id="6b189113efcbb20fb76d78dc"
  receiptNumber="1503"
  dateReceived="2026-09-05"
  passenger="Іванна Ткач"
@@ -165,7 +164,7 @@ LuggageStorage { id="6b16f66957d155144ce4d658"
  storageHours="2"
  luggageItems="Рюкзак червоний; Парасоля жовта"
 }
-LuggageStorage { id="6b16f66957d155144ce4d659"
+LuggageStorage { id="6b189113efcbb20fb76d78dd"
  receiptNumber="1503"
  dateReceived="2026-09-05"
  passenger="Іванна Ткач"
@@ -177,7 +176,7 @@ LuggageStorage { id="6b16f66957d155144ce4d659"
  storageHours="8"
  luggageItems="Валіза велика"
 }
-LuggageStorage { id="6b16f66957d155144ce4d65a"
+LuggageStorage { id="6b189113efcbb20fb76d78de"
  receiptNumber="1504"
  dateReceived="2026-09-07"
  passenger="Олег Білик"
@@ -189,7 +188,7 @@ LuggageStorage { id="6b16f66957d155144ce4d65a"
  storageHours="5"
  luggageItems="Сумка чорна; Пакет синій"
 }
-LuggageStorage { id="6b16f66957d155144ce4d65b"
+LuggageStorage { id="6b189113efcbb20fb76d78df"
  receiptNumber="1504"
  dateReceived="2026-09-07"
  passenger="Олег Білик"
@@ -201,7 +200,7 @@ LuggageStorage { id="6b16f66957d155144ce4d65b"
  storageHours="7"
  luggageItems="Рюкзак малий"
 }
-LuggageStorage { id="6b16f66957d155144ce4d65c"
+LuggageStorage { id="6b189113efcbb20fb76d78e0"
  receiptNumber="1505"
  dateReceived="2026-09-09"
  passenger="Лідія Коваль"
@@ -213,7 +212,7 @@ LuggageStorage { id="6b16f66957d155144ce4d65c"
  storageHours="4"
  luggageItems="Валіза біла"
 }
-LuggageStorage { id="6b16f66957d155144ce4d65d"
+LuggageStorage { id="6b189113efcbb20fb76d78e1"
  receiptNumber="1505"
  dateReceived="2026-09-09"
  passenger="Лідія Коваль"
@@ -225,7 +224,7 @@ LuggageStorage { id="6b16f66957d155144ce4d65d"
  storageHours="6"
  luggageItems="Сумка дорожня; Парасоля зелена"
 }
-LuggageStorage { id="6b16f66957d155144ce4d65e"
+LuggageStorage { id="6b189113efcbb20fb76d78e2"
  receiptNumber="1501"
  dateReceived="2026-09-02"
  passenger="Лідія Коваль"
@@ -237,7 +236,7 @@ LuggageStorage { id="6b16f66957d155144ce4d65e"
  storageHours="4"
  luggageItems="Рюкзак зелений"
 }
-LuggageStorage { id="6b16f66957d155144ce4d65f"
+LuggageStorage { id="6b189113efcbb20fb76d78e3"
  receiptNumber="1503"
  dateReceived="2026-09-05"
  passenger="Іванна Ткач"
@@ -266,5 +265,5 @@ LuggageStorage { id="6b16f66957d155144ce4d65f"
 3. Видалити дані розміщення багажу
 4. Вихід
 Введіть номер команди (1-4): 4
-2026-12-07 20:09:45.764  INFO 25812 --- [ionShutdownHook] org.mongodb.driver.connection            : Closed connection [connectionId{localValue:3, serverValue:22}] to localhost:27017 because the pool has been closed.
+2026-12-09 01:21:55.278  INFO 31268 --- [ionShutdownHook] org.mongodb.driver.connection            : Closed connection [connectionId{localValue:3, serverValue:50}] to localhost:27017 because the pool has been closed.
 ```
