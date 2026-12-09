@@ -40,4 +40,18 @@
         <version>5.5.2</version>
     </dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Allows running the CLI app from Maven: `mvn exec:java` -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <mainClass>com.luggage.LuggageApplication</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Додаток для керування базою даних камери схову багажу у MongoDB.
+ * Додаток для керування базою даних камери схову багажу у MongoDB / MongoDB Atlas.
  *
  * @SpringBootApplication - анотація для позначення головного класу Spring Boot додатку.
  *
@@ -55,6 +55,11 @@ public class LuggageApplication implements CommandLineRunner {
             System.out.println("3. Видалити дані розміщення багажу");
             System.out.println("4. Вихід");
             System.out.print("Введіть номер команди (1-4): ");
+            if (!scanner.hasNextInt()) {
+                String invalidInput = scanner.nextLine();
+                System.out.println("Некоректне введення \"" + invalidInput + "\". Введіть число від 1 до 4.");
+                continue;
+            }
             int choice = scanner.nextInt();
             scanner.nextLine();
 
@@ -69,6 +74,7 @@ public class LuggageApplication implements CommandLineRunner {
                     dropAllLuggage();
                     break;
                 case 4:
+                    scanner.close();
                     System.exit(0);
                     break;
                 default:
@@ -103,6 +109,8 @@ public class LuggageApplication implements CommandLineRunner {
                 luggageList.add(storage);
             }
 
+            // Очистити існуючі записи, щоб уникнути дублювання при повторному імпорті
+            luggageStorageRepository.deleteAll();
             luggageStorageRepository.saveAll(luggageList);
             System.out.println(luggageList.size() + " документів з рядками розміщення багажу завантажено з CSV.");
         } catch (Exception e) {
